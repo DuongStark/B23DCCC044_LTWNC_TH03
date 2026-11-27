@@ -27,8 +27,7 @@ export default async function AdminPage() {
     <div className="card">
       <h1>Kiểm duyệt tin đăng</h1>
       <p className="stats-bar">
-        Chờ duyệt: {pendingPosts.length} | Đang hiển thị: {approvedCount} | Đã
-        ẩn: {hiddenCount}
+        {`Chờ duyệt: ${pendingPosts.length} | Đang hiển thị: ${approvedCount} | Đã ẩn: ${hiddenCount}`}
       </p>
 
       {pendingPosts.length === 0 ? (

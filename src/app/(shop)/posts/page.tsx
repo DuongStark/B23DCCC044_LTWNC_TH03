@@ -78,8 +78,8 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
         </button>
       </form>
 
-      <p className="stats-bar">Có {posts.length} tin đang hiển thị</p>
-      <p className="muted">Render lúc: {renderedAt}</p>
+      <p className="stats-bar">{`Có ${posts.length} tin đang hiển thị`}</p>
+      <p className="muted">{`Render lúc: ${renderedAt}`}</p>
 
       {posts.length === 0 ? (
         <p>Không có tin nào phù hợp</p>

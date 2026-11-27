@@ -82,7 +82,7 @@ export default async function MyPostsPage({ searchParams }: MyPostsPageProps) {
         </form>
 
         <p className="stats-bar">
-          Hiển thị {items.length} / {total} tin
+          {`Hiển thị ${items.length} / ${total} tin`}
         </p>
 
         <MyPostsTable posts={items} resolveAction={resolvePostAction} />

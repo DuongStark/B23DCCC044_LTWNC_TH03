@@ -1,11 +1,25 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
+import { useEffect, useRef } from 'react';
 
 export function Header() {
-  const { data: session, status } = useSession();
+  const { data: session, status, update } = useSession();
+  const pathname = usePathname();
+  const prevPathname = useRef(pathname);
   const user = session?.user;
+
+  useEffect(() => {
+    if (prevPathname.current !== pathname) {
+      const cameFromLogin = prevPathname.current === '/login';
+      prevPathname.current = pathname;
+      if (cameFromLogin) {
+        void update();
+      }
+    }
+  }, [pathname, update]);
 
   return (
     <header className="site-header">

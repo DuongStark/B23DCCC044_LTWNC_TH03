@@ -11,7 +11,7 @@ export default async function HomePage() {
         Cổng thông tin tìm đồ thất lạc và nhặt được dành cho sinh viên, giảng
         viên Học viện Công nghệ Bưu chính Viễn thông.
       </p>
-      <p className="stats-bar">{posts.length} tin đang hiển thị</p>
+      <p className="stats-bar">{`${posts.length} tin đang hiển thị`}</p>
       <Link href="/posts" className="btn">
         Xem tất cả tin
       </Link>
